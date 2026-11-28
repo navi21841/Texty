@@ -68,3 +68,9 @@ void moveCursor(int row, int col)
     printf("\x1b[%d;%dH", row + 1, col + 1);
     fflush(stdout);
 }
+void HideCursor(void){
+    printf("\x1b[?25l");
+}
+void UnHideCursor(void){
+    printf("\x1b[?25h");
+}

@@ -11,4 +11,5 @@ struct editorConfig
 
 extern struct editorConfig E;
 
+void editorWelcomeScreen(void);
 #endif

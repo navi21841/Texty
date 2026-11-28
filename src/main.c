@@ -1,4 +1,5 @@
 #include "terminal.h"
+#include "editor.h"
 #include "input.h"
 
 int main()
@@ -6,6 +7,8 @@ int main()
     enableRawMode();
     getWindowSize();
     clearscreen();
+
+    editorWelcomeScreen();
 
     readChar();
 
