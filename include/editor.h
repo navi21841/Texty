@@ -1,0 +1,14 @@
+#ifndef EDITOR_H
+#define EDITOR_H
+
+struct editorConfig
+{
+    int rows;
+    int col;
+    int cx;
+    int cy;
+};
+
+extern struct editorConfig E;
+
+#endif
