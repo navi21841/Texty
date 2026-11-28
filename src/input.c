@@ -81,26 +81,14 @@ void processKeypress(char c)
     }
 }
 
-void readChar()
+char readChar(void)
 {
     char c;
-    ssize_t n;
 
-    while (1)
+    while (read(STDIN_FILENO, &c, 1) != 1)
     {
-        n = read(STDIN_FILENO, &c, 1);
-
-        if (n == 1)
-        {
-            if (c == 'q')
-            {
-                break;
-            }
-
-            processKeypress(c);
-            fflush(stdout);
-        }
+        
     }
 
-    fflush(stdout);
+    return c;
 }

@@ -69,7 +69,29 @@ void editorWelcomeScreen(void)
     // Continue prompt
     moveCursor(startRow + 11, startCol + 13);
     printf("\x1b[1;32m[ PRESS ANY KEY ]\x1b[0m");
-    hideCursor();
+    HideCursor();
 
     fflush(stdout);
+}
+
+void editorDrawScreen(void)
+{
+    clearscreen();
+
+    for (int row = 0; row < E.rows - 1; row++)
+    {
+        moveCursor(row, 0);
+        printf("~");
+    }
+
+    moveCursor(E.rows - 1, 0);
+    printf("\x1b[7m");
+    printf(" TEXTY | VERSION 0.1.0 ");
+    printf("%*s", E.col - 23, "");
+    printf("\x1b[0m");
+
+    moveCursor(0,0);
+
+    fflush(stdout);
+    
 }

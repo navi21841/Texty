@@ -6,7 +6,7 @@ void disableRawMode(void);
 void getWindowSize(void);
 void clearscreen(void);
 void moveCursor(int row, int col);
-void hideCursor(void);
+void HideCursor(void);
 void UnHideCursor(void);
 
 
