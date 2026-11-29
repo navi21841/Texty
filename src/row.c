@@ -27,9 +27,7 @@ int rowInsertChar(struct erow *row, int at, char c)
     }
 
     // Shift existing characters one position to the right
-    memmove(&row->chars[at + 1],
-            &row->chars[at],
-            row->size - at);
+    memmove(&row->chars[at + 1],&row->chars[at],row->size - at);
 
     // Insert the new character
     row->chars[at] = c;

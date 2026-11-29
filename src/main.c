@@ -1,11 +1,14 @@
 #include "terminal.h"
 #include "editor.h"
 #include "input.h"
+#include "row.h"
 
 int main()
 {
     enableRawMode();
     getWindowSize();
+    editorInit();
+    editorInsertRow(0);
     clearscreen();
 
     editorWelcomeScreen();
@@ -22,6 +25,7 @@ int main()
             break;
         }
         processKeypress(c);
+        editorDrawScreen();
     }
     disableRawMode();
 

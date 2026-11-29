@@ -1,4 +1,5 @@
-
+#include <stdlib.h>
+#include <string.h>
 #include <stdio.h>
 #include "editor.h"
 #include "terminal.h"
@@ -78,10 +79,18 @@ void editorDrawScreen(void)
 {
     clearscreen();
 
-    for (int row = 0; row < E.rows - 1; row++)
+    for (int y = 0; y < E.rows - 1; y++)
     {
-        moveCursor(row, 0);
-        printf("~");
+        moveCursor(y, 0);
+
+        if (y < E.numRows)
+        {
+            fwrite(E.row[y].chars, 1, E.row[y].size, stdout);
+        }
+        else
+        {
+            printf("~");
+        }
     }
 
     moveCursor(E.rows - 1, 0);
@@ -90,8 +99,38 @@ void editorDrawScreen(void)
     printf("%*s", E.col - 23, "");
     printf("\x1b[0m");
 
-    moveCursor(0,0);
+    moveCursor(E.cy, E.cx);
 
     fflush(stdout);
-    
+}
+
+void editorInit(void)
+{
+    E.numRows = 0;
+    E.row = NULL;
+}
+
+int editorInsertRow(int at)
+{
+    if (at < 0 || at > E.numRows)
+    {
+        return -1;
+    }
+
+    struct erow *newRow = realloc(E.row, sizeof(struct erow) * (E.numRows + 1));
+
+    if (newRow == NULL)
+    {
+        return -1;
+    }
+
+    E.row = newRow;
+
+    memmove(&E.row[at + 1], &E.row[at], sizeof(struct erow) * (E.numRows - at));
+    E.row[at].size = 0;
+    E.row[at].capacity = 0;
+    E.row[at].chars = NULL;
+    E.numRows++;
+
+    return 0;
 }

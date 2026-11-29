@@ -1,9 +1,12 @@
+
 #include <stdio.h>
 #include <unistd.h>
+#include <ctype.h>
 
 #include "input.h"
 #include "editor.h"
 #include "terminal.h"
+#include "row.h"
 
 #define NORMAL 0
 #define ESCAPE 1
@@ -20,9 +23,15 @@ void processKeypress(char c)
         {
             state = ESCAPE;
         }
-        else
+        else if (isprint((unsigned char)c))
         {
-            printf("\r\nOrdinary key: %c\r\n", c);
+            if (E.cy < E.numRows)
+            {
+                if (rowInsertChar(&E.row[E.cy], E.cx, c) == 0)
+                {
+                    E.cx++;
+                }
+            }
         }
         break;
 
@@ -40,40 +49,47 @@ void processKeypress(char c)
     case CSI:
         switch (c)
         {
-        case 'A':
+        case 'A': // UP
             if (E.cy > 0)
             {
                 E.cy--;
-                moveCursor(E.cy, E.cx);
+
+                if (E.cx > E.row[E.cy].size)
+                {
+                    E.cx = E.row[E.cy].size;
+                }
             }
             break;
 
-        case 'B':
-            if (E.cy < E.rows - 1)
+        case 'B': // DOWN
+            if (E.cy < E.numRows - 1)
             {
                 E.cy++;
-                moveCursor(E.cy, E.cx);
+
+                if (E.cx > E.row[E.cy].size)
+                {
+                    E.cx = E.row[E.cy].size;
+                }
             }
             break;
 
-        case 'C':
-            if (E.cx < E.col - 1)
+        case 'C': // RIGHT
+            if (E.cy < E.numRows &&
+                E.cx < E.row[E.cy].size)
             {
                 E.cx++;
-                moveCursor(E.cy, E.cx);
             }
             break;
 
-        case 'D':
+        case 'D': // LEFT
             if (E.cx > 0)
             {
                 E.cx--;
-                moveCursor(E.cy, E.cx);
             }
             break;
 
         default:
-            printf("Unknown Key\r\n");
+            break;
         }
 
         state = NORMAL;
@@ -87,7 +103,6 @@ char readChar(void)
 
     while (read(STDIN_FILENO, &c, 1) != 1)
     {
-        
     }
 
     return c;

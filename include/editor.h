@@ -8,10 +8,15 @@ struct editorConfig
     int col;
     int cx;
     int cy;
+
+    int numRows;
+    struct erow *row;
 };
 
 extern struct editorConfig E;
 
 void editorWelcomeScreen(void);
 void editorDrawScreen(void);
+void editorInit(void);
+int editorInsertRow(int at);
 #endif
