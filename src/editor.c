@@ -65,7 +65,7 @@ void editorWelcomeScreen(void)
 
     // Version
     moveCursor(startRow + 9, startCol + 15);
-    printf("\x1b[90mVERSION 0.1.0\x1b[0m");
+    printf("\x1b[90mVERSION 0.1.1\x1b[0m");
 
     // Continue prompt
     moveCursor(startRow + 11, startCol + 13);
