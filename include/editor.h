@@ -19,4 +19,5 @@ void editorWelcomeScreen(void);
 void editorDrawScreen(void);
 void editorInit(void);
 int editorInsertRow(int at);
+void InsertRowEnter(int at);
 #endif

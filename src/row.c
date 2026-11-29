@@ -19,7 +19,7 @@ int rowInsertChar(struct erow *row, int at, char c)
 
         if (newChars == NULL)
         {
-            return -1;
+            return -1; 
         }
 
         row->chars = newChars;

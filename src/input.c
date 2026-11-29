@@ -23,6 +23,13 @@ void processKeypress(char c)
         {
             state = ESCAPE;
         }
+        else if (c == '\r' || c == '\n')
+        {
+            InsertRowEnter(E.cy + 1);
+            E.cy++;
+            E.cx = 0;
+        }
+
         else if (isprint((unsigned char)c))
         {
             if (E.cy < E.numRows)

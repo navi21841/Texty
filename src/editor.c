@@ -134,3 +134,27 @@ int editorInsertRow(int at)
 
     return 0;
 }
+
+void InsertRowEnter(int at)
+{
+    if (at < 0 || at > E.numRows)
+    {
+        return;
+    }
+    struct erow *newRow = realloc(E.row, sizeof(struct erow) * (E.numRows + 1));
+
+    if (newRow == NULL)
+    {
+        return;
+    }
+
+    E.row = newRow;
+
+    memmove(&E.row[at + 1], &E.row[at], sizeof(struct erow) * (E.numRows - at));
+    E.row[at].size = 0;
+    E.row[at].capacity = 0;
+    E.row[at].chars = NULL;
+    E.numRows++;
+    return;
+
+}
